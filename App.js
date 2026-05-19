@@ -10,76 +10,7 @@ import {
 } from "react-native";
 
 export default function App() {
-  const [numberOne, setNumberOne] = useState("");
-  const [numberTwo, setNumberTwo] = useState("");
-  const [result, setResult] = useState("0");
-  const [operation, setOperation] = useState("");
-
-  function getNumbers() {
-    const first = parseFloat(numberOne);
-    const second = parseFloat(numberTwo);
-
-    if (numberOne.trim() === "" || numberTwo.trim() === "") {
-      Alert.alert("Campos vacíos", "Debes escribir los dos números");
-      return null;
-    }
-
-    if (isNaN(first) || isNaN(second)) {
-      Alert.alert("Error", "Solo debes escribir valores numéricos");
-      return null;
-    }
-
-    return { first, second };
-  }
-
-  function add() {
-    const values = getNumbers();
-
-    if (values === null) return;
-
-    setResult(values.first + values.second);
-    setOperation("Suma");
-  }
-
-  function subtract() {
-    const values = getNumbers();
-
-    if (values === null) return;
-
-    setResult(values.first - values.second);
-    setOperation("Resta");
-  }
-
-  function multiply() {
-    const values = getNumbers();
-
-    if (values === null) return;
-
-    setResult(values.first * values.second);
-    setOperation("Multiplicación");
-  }
-
-  function divide() {
-    const values = getNumbers();
-
-    if (values === null) return;
-
-    if (values.second === 0) {
-      Alert.alert("Error", "No se puede dividir entre cero");
-      return;
-    }
-
-    setResult(values.first / values.second);
-    setOperation("División");
-  }
-
-  function clearCalculator() {
-    setNumberOne("");
-    setNumberTwo("");
-    setResult("0");
-    setOperation("");
-  }
-
+  
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.background}>
@@ -103,7 +34,7 @@ export default function App() {
               placeholder="Número 1"
               placeholderTextColor="#94a3b8"
               value={numberOne}
-              onChangeText={setNumberOne}
+             
               keyboardType="numeric"
             />
 
@@ -112,14 +43,14 @@ export default function App() {
               placeholder="Número 2"
               placeholderTextColor="#94a3b8"
               value={numberTwo}
-              onChangeText={setNumberTwo}
+              
               keyboardType="numeric"
             />
           </View>
 
           <View style={styles.buttonsGrid}>
             <Pressable
-              onPress={add}
+              
               style={({ pressed }) => [
                 styles.button,
                 styles.operatorButton,
