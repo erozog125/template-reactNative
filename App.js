@@ -2,28 +2,15 @@ import React, { useState } from "react";
 import {
   View,
   Text,
+  TextInput,
   StyleSheet,
-  Button,
-  TouchableHighlight,
-  Pressable,
   StatusBar,
 } from "react-native";
 
 export default function App() {
-  const [saludo, setSaludo] = useState("¡Bienvenido a tu app!");
-  const [contador, setContador] = useState(0);
+  const [name, setName] = useState("Usuario nuevo");
 
-  const saludar = () => {
-    setSaludo("¡Hola! Gracias por usar la app.");
-  };
-
-  const generarSaludo = () => {
-    setSaludo("¡Que tengas un excelente día!");
-  };
-
-  const handleCounter = () => {
-    setContador((prev) => prev + 1);
-  };
+  const greeting = name ? `Bienvenido a mi app, ${name}` : "Bienvenido a mi app";
 
   return (
     <View style={styles.container}>
@@ -33,33 +20,19 @@ export default function App() {
         <View style={styles.notch} />
 
         <View style={styles.screen}>
-          <Text style={styles.title}>Mi App</Text>
+          <Text style={styles.title}>{greeting}</Text>
 
-          <Text style={styles.message}>{saludo}</Text>
-          <Text style={styles.counterText}>Contador: {contador}</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="Escribe tu nombre"
+            placeholderTextColor="#999"
+            value={name}
+            onChangeText={setName}
+          />
 
-          <View style={styles.buttonContainer}>
-            <Button
-              title="Saludar"
-              color="#4f628e"
-              onPress={saludar}
-            />
-          </View>
-
-          <TouchableHighlight
-            style={[styles.touchButton, styles.highlightButton]}
-            underlayColor="#3d4f78"
-            onPress={generarSaludo}
-          >
-            <Text style={styles.touchButtonText}>Generar saludo</Text>
-          </TouchableHighlight>
-
-          <Pressable
-            style={[styles.touchButton, styles.counterButton]}
-            onPress={handleCounter}
-          >
-            <Text style={styles.touchButtonText}>Contar</Text>
-          </Pressable>
+          <Text style={styles.helpText}>
+            Escribe el nombre y el saludo se actualiza en tiempo real.
+          </Text>
         </View>
       </View>
     </View>
@@ -108,44 +81,24 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: "700",
     color: "#4f628e",
-    marginBottom: 20,
-  },
-  message: {
-    fontSize: 18,
-    color: "#555555",
     textAlign: "center",
-    marginBottom: 36,
-    lineHeight: 26,
+    marginBottom: 24,
   },
-  buttonContainer: {
+  input: {
     width: "100%",
-    marginBottom: 18,
+    height: 50,
+    borderColor: "#ccc",
+    borderWidth: 1,
     borderRadius: 12,
-    overflow: "hidden",
-  },
-  highlightButton: {
-    backgroundColor: "#5b73b8",
-    marginBottom: 14,
-  },
-  counterButton: {
-    backgroundColor: "#2d8f4f",
-    marginTop: 14,
-  },
-  touchButton: {
-    width: "100%",
-    backgroundColor: "#060268",
-    paddingVertical: 14,
-    borderRadius: 12,
-    alignItems: "center",
-  },
-  counterText: {
+    paddingHorizontal: 16,
     fontSize: 16,
-    color: "#333333",
-    marginBottom: 18,
+    backgroundColor: "#f7f7f7",
+    color: "#333",
   },
-  touchButtonText: {
-    color: "#ffffff",
-    fontSize: 16,
-    fontWeight: "600",
+  helpText: {
+    marginTop: 16,
+    color: "#666",
+    fontSize: 14,
+    textAlign: "center",
   },
 });
