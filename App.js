@@ -24,47 +24,7 @@ export default function App() {
     { id: "12", name: "Haaland", likes: 0, dislikes: 0 },
   ]);
 
-  function giveLike(id) {
-    const updatedPlayers = players.map((player) => {
-      if (player.id === id) {
-        return {
-          ...player,
-          likes: player.likes + 1,
-        };
-      }
-
-      return player;
-    });
-
-    setPlayers(updatedPlayers);
-  }
-
-  function giveDislike(id) {
-    const updatedPlayers = players.map((player) => {
-      if (player.id === id) {
-        return {
-          ...player,
-          dislikes: player.dislikes + 1,
-        };
-      }
-
-      return player;
-    });
-
-    setPlayers(updatedPlayers);
-  }
-
-  const totalLikes = players.reduce((total, player) => {
-    return total + player.likes;
-  }, 0);
-
-  const totalDislikes = players.reduce((total, player) => {
-    return total + player.dislikes;
-  }, 0);
-
-  const totalVotes = totalLikes + totalDislikes;
-
-  function renderPlayer({ item }) {
+   function renderPlayer({ item }) {
     return (
       <View style={styles.card}>
         <View style={styles.playerInfo}>
